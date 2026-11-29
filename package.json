@@ -1,0 +1,19 @@
+{
+  "name": "ity-thomas-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "db:migrate": "node --env-file-if-exists=.env scripts/migrate-db.js",
+    "db:import-sqlite": "node --env-file-if-exists=.env scripts/import-sqlite.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13.1"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "particles.js": "^2.0.0",
+    "pg": "^8.23.1"
+  }
+}
