@@ -123,7 +123,7 @@ test('initializes missing public content and preserves the GET /api/content resp
     const response = await fetch(`http://127.0.0.1:${server.address().port}/api/content`);
     assert.equal(response.status, 200);
     const content = await response.json();
-    assert.equal(content.name, 'Ity Thomas');
+    assert.equal(content.name, 'Thomas Itohowo Benson');
     assert.ok(Array.isArray(content.skills));
     assert.ok(Array.isArray(content.projects));
     assert.equal(typeof content.contact.email, 'string');
@@ -139,6 +139,48 @@ test('initializes missing public content and preserves the GET /api/content resp
     await rm(uploadDirectory, { recursive: true, force: true });
   }
   assert.equal(pool.closed, true);
+});
+
+test('serves default public content without a database and explains admin is unavailable', async () => {
+  const uploadDirectory = await mkdtemp(join(tmpdir(), 'portfolio-uploads-'));
+  const { app, close } = await createApp({ pool: null, uploadDirectory });
+  const server = await startServer(app);
+
+  try {
+    const baseUrl = `http://127.0.0.1:${server.address().port}`;
+    const response = await fetch(`${baseUrl}/api/content`);
+    assert.equal(response.status, 200);
+    const content = await response.json();
+    assert.equal(content.name, 'Thomas Itohowo Benson');
+    assert.equal(content.location, 'Nigeria');
+    assert.equal(content.headline, 'Aspiring Frontend Developer');
+    assert.ok(Array.isArray(content.skills));
+    assert.ok(Array.isArray(content.projects));
+    assert.deepEqual(content.projects.map(({ title }) => title), [
+      'IBTHub.tech',
+      'BizSabi AI',
+      'SME Customer Segmentation'
+    ]);
+    assert.equal(content.projects[0].link, 'https://ibthub-tech.onrender.com/');
+    assert.equal(typeof content.contact.email, 'string');
+
+    const healthResponse = await fetch(`${baseUrl}/healthz`);
+    assert.deepEqual(await healthResponse.json(), { status: 'ok' });
+
+    const profileImageResponse = await fetch(`${baseUrl}/assets/profile-picture.png`);
+    assert.equal(profileImageResponse.status, 200);
+    assert.match(profileImageResponse.headers.get('content-type'), /image\/png/);
+
+    const adminResponse = await fetch(`${baseUrl}/api/admin/session`);
+    assert.equal(adminResponse.status, 503);
+    assert.match((await adminResponse.json()).error, /requires a configured DATABASE_URL/);
+  } finally {
+    await new Promise((resolve, reject) => {
+      server.close((error) => error ? reject(error) : resolve());
+    });
+    await close();
+    await rm(uploadDirectory, { recursive: true, force: true });
+  }
 });
 
 test('requires ADMIN_INITIAL_PASSWORD only when no admin record exists', async () => {

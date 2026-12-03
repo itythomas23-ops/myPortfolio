@@ -1,11 +1,16 @@
 # Supabase database setup
 
-The portfolio server connects to Supabase PostgreSQL with `pg`. The browser
-continues to call the existing Express API; it must never receive the database
-connection string or a Supabase service-role key. The database tables have Row
-Level Security enabled without public policies. The server connection must use
-the database owner/server role from Supabase's connection details, and its
-connection string must remain private.
+Supabase is optional for local use. Without `DATABASE_URL`, the public portfolio
+serves its built-in default profile and content, but admin editing is unavailable
+and content changes are not persisted. Start it with `npm start` and open
+`http://localhost:3000`.
+
+When `DATABASE_URL` is configured, the portfolio server connects to Supabase
+PostgreSQL with `pg`. The browser continues to call the existing Express API; it
+must never receive the database connection string or a Supabase service-role
+key. The database tables have Row Level Security enabled without public
+policies. The server connection must use the database owner/server role from
+Supabase's connection details, and its connection string must remain private.
 
 ## 1. Create a Supabase project
 

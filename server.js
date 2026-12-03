@@ -10,99 +10,63 @@ const SESSION_COOKIE = 'portfolio_admin';
 const SESSION_LIFETIME_MS = 8 * 60 * 60 * 1000;
 const MAX_IMAGE_BYTES = 3 * 1024 * 1024;
 const DEFAULT_PROFILE = {
-  name: 'Ity Thomas',
-  location: 'Abuja, Nigeria',
-  headline: 'Software Development | Data Analytics | Artificial Intelligence | Executive Administration',
-  summary: 'Versatile professional leveraging a rare blend of full-stack software development, AI model integration, data analytics, and executive corporate governance. Experienced in building automated web tools, analyzing organizational data, and streamlining legal/administrative operations.'
+  name: 'Thomas Itohowo Benson',
+  location: 'Nigeria',
+  headline: 'Aspiring Frontend Developer',
+  summary: 'I am passionate about building responsive, accessible and user-friendly web applications. I am developing practical experience through hands-on projects, continuous learning and technology development programmes. My background in Biology Education, data analytics and generative AI gives me an interdisciplinary perspective on problem-solving. I am currently a Learn2Earn fellow, developing my full-stack skills through practical projects.'
 };
 
 const DEFAULT_SKILLS = [
   {
-    title: 'Software Engineering',
-    skills: ['Go (Golang)', 'Python', 'JavaScript (ES6+)', 'HTML5 & CSS3', 'Tailwind CSS', 'RESTful APIs']
+    title: 'Frontend Development',
+    skills: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Responsive Web Design', 'Tailwind CSS', 'Flexbox', 'CSS Grid', 'DOM Manipulation', 'Basic Web Accessibility', 'REST API Fundamentals']
   },
   {
-    title: 'Data Analytics & AI',
-    skills: ['Data Modeling', 'Customer Segmentation', 'Predictive Analytics', 'Generative AI', 'Meta AI Workflows', 'Prompt Engineering']
+    title: 'Currently Learning',
+    skills: ['React.js']
   },
   {
-    title: 'Executive & Corporate',
-    skills: ['Company Secretarial', 'Corporate Governance', 'Stakeholder Relations', 'Process Automation', 'Reporting & Compliance']
+    title: 'Development Tools',
+    skills: ['Git', 'GitHub', 'Visual Studio Code', 'Browser Developer Tools']
   },
   {
-    title: 'Tools & DevOps',
-    skills: ['Git & GitHub', 'VS Code', 'Render Cloud', 'Linux CLI', 'Netlify / GitHub Pages']
+    title: 'Additional Technical Exposure',
+    skills: ['Python', 'Streamlit', 'Flask', 'SQL & Database Fundamentals', 'Supabase', 'Data Visualisation', 'Generative AI Integration', 'Prompt Engineering']
   }
 ];
 
 const DEFAULT_PROJECTS = [
   {
-    title: 'IBTHub.tech Services Platform',
+    title: 'IBTHub.tech',
     category: 'web',
-    badge: 'Live Platform',
-    description: 'A digital hub engineered to provide business tech services, software consulting, and automated client intake solutions.',
-    details: 'Built with responsive HTML5, Tailwind CSS, and lightweight JS. Deployed on Render with SSL enforcement and modular UI components.',
+    badge: 'Deployed Web Project',
+    description: 'A centralised digital resource hub that helps students, professionals, job seekers and developers discover useful online tools and resources.',
+    details: 'A practical web project focused on an organised, user-friendly interface for resource discovery. The site is deployed on Render.',
     link: 'https://ibthub-tech.onrender.com/',
-    tech: ['HTML5/JS', 'Tailwind CSS', 'Render Cloud']
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Web Design']
   },
   {
-    title: 'BizSabi AI SME Advisor',
+    title: 'BizSabi AI',
     category: 'ai-data',
-    badge: 'AI Assistant',
-    description: 'An AI-driven assistant specifically designed for West African small businesses to assist with operational queries and growth strategies.',
-    details: 'Leverages Meta AI endpoints and structured prompt templates to process user business queries and generate actionable strategy summaries.',
-    link: 'https://github.com/itythomas23-ops',
-    tech: ['Meta AI', 'Python', 'Prompt Engineering']
+    badge: 'Working Prototype · Generative AI',
+    description: 'A generative AI communication assistant prototype for Nigerian small businesses, designed to draft sales messages, product descriptions, social captions and customer replies.',
+    details: 'A practical application of a simple user interface and AI API integration to everyday business communication needs.',
+    link: 'https://github.com/itythomas23-ops/BizSabi-AI',
+    tech: ['Python', 'Streamlit', 'Groq API', 'Generative AI']
   },
   {
-    title: 'SME Customer Segmentation Model',
+    title: 'SME Customer Segmentation',
     category: 'ai-data',
-    badge: 'Data Analytics',
-    description: 'Analytical Machine Learning pipeline categorizing commercial clients into distinct clusters for tailored customer retention.',
-    details: 'Utilizes Python Pandas for preprocessing and Scikit-Learn K-Means clustering algorithm to identify key spenders and churn risks.',
-    link: 'https://github.com/itythomas23-ops',
-    tech: ['Python', 'Pandas', 'Scikit-Learn']
-  },
-  {
-    title: 'Inventory Reorder Notification System',
-    category: 'tools',
-    badge: 'Automation',
-    description: 'Automated inventory threshold tracker calculating economic reorder points for small retail operators.',
-    details: 'Engineered in Go for ultra-fast computational checks over product catalog datasets, issuing real-time replenishment alerts.',
-    link: 'https://github.com/itythomas23-ops',
-    tech: ['Go (Golang)', 'Algorithms', 'Automation']
-  },
-  {
-    title: 'Job Application Tracker Dashboard',
-    category: 'web',
-    badge: 'Dashboard',
-    description: 'Full-stack personal career management tool tracking application status, interview schedules, and recruiter communications.',
-    details: 'Features clean dynamic table sorting, persistent storage capabilities, and status analytics breakdown.',
-    link: 'https://github.com/itythomas23-ops',
-    tech: ['JavaScript', 'REST APIs', 'Tailwind CSS']
-  },
-  {
-    title: 'Groupie Tracker Web Service',
-    category: 'web',
-    badge: 'Web Service',
-    description: 'Interactive Golang web application visualizing concert dates, locations, and band relations using REST API consumption.',
-    details: 'Implemented custom HTTP multiplexers in Go, robust error-handling templates, and responsive frontend data binding.',
-    link: 'https://github.com/itythomas23-ops',
-    tech: ['Go', 'JSON API', 'HTML Templates']
-  },
-  {
-    title: 'ASCII Art Web Utility',
-    category: 'tools',
-    badge: 'Developer Tool',
-    description: 'A web-based ASCII art generator converting plain text inputs into customized terminal-style banner representations.',
-    details: 'Written in Go to parse font banner files line-by-line and serve generated outputs via a sleek web interface.',
-    link: 'https://github.com/itythomas23-ops',
-    tech: ['Go HTTP', 'Parsing Algorithm', 'Web UI']
+    badge: '3MTT NEXTGen · Data Analysis',
+    description: 'A data analytics capstone exploring customer spending behaviour and purchasing patterns, with particular relevance to SMEs in Abuja, Nigeria.',
+    details: 'The project cleans and explores customer data, applies K-Means clustering to identify five customer segments, and presents findings through visual dashboards and business insights.',
+    link: 'https://github.com/itythomas23-ops/SME_Customer_Segmentation',
+    tech: ['Python', 'Pandas', 'Scikit-learn', 'Matplotlib', 'Seaborn', 'Jupyter']
   }
 ];
 
 const DEFAULT_CONTACT = {
-  intro: 'Open for software engineering roles, data projects, & executive administrative contracts',
+  intro: 'Open to junior frontend developer roles, internships and collaborative technology projects.',
   email: 'itythomas23@gmail.com',
   linkedin: 'https://linkedin.com/in/ity-thomas',
   github: 'https://github.com/itythomas23-ops',
@@ -352,17 +316,18 @@ async function initializeDatabase(pool, initialPassword) {
 }
 
 export async function createApp({
-  pool = createPool(),
+  pool,
   uploadDirectory = process.env.UPLOAD_DIR ?? join(ROOT, 'data', 'uploads'),
   initialPassword = process.env.ADMIN_INITIAL_PASSWORD,
   secureCookies = process.env.NODE_ENV === 'production'
 } = {}) {
+  if (pool === undefined) pool = process.env.DATABASE_URL?.trim() ? createPool() : null;
   try {
     mkdirSync(uploadDirectory, { recursive: true, mode: 0o700 });
-    await initializeDatabase(pool, initialPassword);
+    if (pool) await initializeDatabase(pool, initialPassword);
     initialPassword = undefined;
   } catch (error) {
-    await pool.end();
+    if (pool) await pool.end();
     throw error;
   }
 
@@ -474,6 +439,13 @@ export async function createApp({
     return false;
   }
 
+  app.use('/assets', express.static(join(ROOT, 'assets'), {
+    dotfiles: 'deny',
+    immutable: true,
+    maxAge: '1y',
+    fallthrough: false
+  }));
+
   app.use('/vendor/particles.js', express.static(join(ROOT, 'node_modules', 'particles.js'), {
     dotfiles: 'deny',
     immutable: true,
@@ -485,7 +457,7 @@ export async function createApp({
   app.get(['/adminpanel', '/adminpanel/'], (request, response) => response.sendFile(join(ROOT, 'adminpanel.html')));
   app.get('/admin', (request, response) => response.redirect(302, '/adminpanel'));
   app.get('/healthz', async (request, response) => {
-    await pool.query('SELECT 1');
+    if (pool) await pool.query('SELECT 1');
     response.json({ status: 'ok' });
   });
 
@@ -497,6 +469,15 @@ export async function createApp({
   }));
 
   app.get('/api/content', async (request, response) => {
+    if (!pool) {
+      return response.json({
+        ...DEFAULT_PROFILE,
+        profileImage: null,
+        skills: DEFAULT_SKILLS,
+        projects: DEFAULT_PROJECTS,
+        contact: DEFAULT_CONTACT
+      });
+    }
     const profileResult = await pool.query(`
       SELECT name, location, headline, summary, profile_image AS "profileImage"
       FROM public.site_profile WHERE id = 1
@@ -508,6 +489,15 @@ export async function createApp({
         .map(({ section, content_json }) => [section, content_json])
     );
     response.json({ ...profile, ...sections });
+  });
+
+  app.use('/api/admin', (request, response, next) => {
+    if (!pool) {
+      return response.status(503).json({
+        error: 'Admin editing requires a configured DATABASE_URL. The public portfolio works without it.'
+      });
+    }
+    return next();
   });
 
   app.get('/api/admin/session', async (request, response) => {
@@ -669,7 +659,7 @@ export async function createApp({
     return response.status(500).json({ error: 'The request could not be completed.' });
   });
 
-  return { app, close: () => pool.end() };
+  return { app, close: () => pool?.end() ?? Promise.resolve() };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -677,7 +667,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('PORT must be a valid TCP port.');
   const { app, close } = await createApp();
   const server = app.listen(port, '0.0.0.0', () => {
-    console.log(`Portfolio listening on port ${server.address().port}`);
+    console.log(`Portfolio available at http://localhost:${server.address().port}`);
   });
   let shuttingDown = false;
   const shutdown = () => {
