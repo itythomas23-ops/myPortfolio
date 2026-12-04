@@ -125,6 +125,10 @@ test('initializes missing public content and preserves the GET /api/content resp
     const content = await response.json();
     assert.equal(content.name, 'Thomas Itohowo Benson');
     assert.ok(Array.isArray(content.skills));
+    assert.deepEqual(
+      content.skills.find(({ title }) => title === 'Currently Learning')?.skills,
+      ['React.js', 'TypeScript']
+    );
     assert.ok(Array.isArray(content.projects));
     assert.equal(typeof content.contact.email, 'string');
     assert.equal(content.profileImage, null);

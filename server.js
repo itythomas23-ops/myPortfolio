@@ -23,7 +23,7 @@ const DEFAULT_SKILLS = [
   },
   {
     title: 'Currently Learning',
-    skills: ['React.js']
+    skills: ['React.js', 'TypeScript']
   },
   {
     title: 'Development Tools',
