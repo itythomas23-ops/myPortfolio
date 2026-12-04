@@ -453,7 +453,7 @@ export async function createApp({
     fallthrough: false
   }));
 
-  app.get('/', (request, response) => response.sendFile(join(ROOT, 'index (2).html')));
+  app.get('/', (request, response) => response.sendFile(join(ROOT, 'index.html')));
   app.get(['/adminpanel', '/adminpanel/'], (request, response) => response.sendFile(join(ROOT, 'adminpanel.html')));
   app.get('/admin', (request, response) => response.redirect(302, '/adminpanel'));
   app.get('/healthz', async (request, response) => {

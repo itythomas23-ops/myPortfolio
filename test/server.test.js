@@ -120,6 +120,10 @@ test('initializes missing public content and preserves the GET /api/content resp
   const server = await startServer(app);
 
   try {
+    const homeResponse = await fetch(`http://127.0.0.1:${server.address().port}/`);
+    assert.equal(homeResponse.status, 200);
+    assert.match(await homeResponse.text(), /id="headerName"/);
+
     const response = await fetch(`http://127.0.0.1:${server.address().port}/api/content`);
     assert.equal(response.status, 200);
     const content = await response.json();
